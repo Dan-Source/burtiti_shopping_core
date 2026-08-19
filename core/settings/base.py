@@ -82,6 +82,7 @@ THIRD_PARTY_APPS = [
     "rest_framework",
     "rest_framework_simplejwt",
     "drf_spectacular",
+    "django_celery_beat",
 ]
 
 if importlib.util.find_spec("oscarapicheckout"):
