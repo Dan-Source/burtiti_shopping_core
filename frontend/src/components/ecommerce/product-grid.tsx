@@ -1,6 +1,6 @@
 import type { Product } from "@/types/api";
 import { ProductCard } from "@/components/ecommerce/product-card";
-import { Skeleton } from "@/components/feedback/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { cn } from "@/lib/cn";
 

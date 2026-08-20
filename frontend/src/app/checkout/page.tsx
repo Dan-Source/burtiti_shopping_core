@@ -74,7 +74,7 @@ export default function CheckoutPage() {
     });
 
     if (status === "paid" && lastPixStatus.current !== "paid") {
-      toast.success("Pagamento confirmado", "O pagamento PIX foi aprovado.");
+      toast.success("Pagamento confirmado", { description: "O pagamento PIX foi aprovado." });
       const orderId = state.pix.orderId;
       reset();
       if (orderId) {
@@ -95,7 +95,7 @@ export default function CheckoutPage() {
     ];
 
     if (!state.guest_email.trim()) {
-      toast.error("Email obrigatorio", "Informe um email para contato no checkout.");
+      toast.error("Email obrigatorio", { description: "Informe um email para contato no checkout." });
       return false;
     }
 
@@ -105,13 +105,13 @@ export default function CheckoutPage() {
     if (missingAddressField) {
       toast.error(
         "Endereco incompleto",
-        "Preencha todos os campos obrigatorios do endereco de entrega.",
+        { description: "Preencha todos os campos obrigatorios do endereco de entrega." },
       );
       return false;
     }
 
     if (!state.shipping_method_code.trim()) {
-      toast.error("Frete obrigatorio", "Selecione um metodo de entrega para continuar.");
+      toast.error("Frete obrigatorio", { description: "Selecione um metodo de entrega para continuar." });
       return false;
     }
 
@@ -120,7 +120,7 @@ export default function CheckoutPage() {
 
   function validatePaymentStep() {
     if (!state.payment_method_code.trim()) {
-      toast.error("Pagamento obrigatorio", "Selecione um metodo de pagamento para continuar.");
+      toast.error("Pagamento obrigatorio", { description: "Selecione um metodo de pagamento para continuar." });
       return false;
     }
 
@@ -146,15 +146,15 @@ export default function CheckoutPage() {
           copyPasteKey: order.pix_copy_paste || "",
         });
         setStep("pix");
-        toast.success("Pedido criado", "Finalize o pagamento usando PIX.");
+        toast.success("Pedido criado", { description: "Finalize o pagamento usando PIX." });
         return;
       }
 
-      toast.success("Pedido criado", "Seu pedido foi finalizado com sucesso.");
+      toast.success("Pedido criado", { description: "Seu pedido foi finalizado com sucesso." });
       reset();
       router.push(`/orders/${order.id}`);
     } catch {
-      toast.error("Falha no checkout", "Nao foi possivel concluir o pedido.");
+      toast.error("Falha no checkout", { description: "Nao foi possivel concluir o pedido." });
     }
   }
 
@@ -218,7 +218,7 @@ export default function CheckoutPage() {
     async (data: CreateAddressPayload) => {
       try {
         await createAddress.mutateAsync(data);
-        toast.success("Endereco salvo", "Endereco salvo com sucesso na sua conta.");
+        toast.success("Endereco salvo", { description: "Endereco salvo com sucesso na sua conta." });
         setSelectedAddressId(null);
         setAddressField("full_name", "");
         setAddressField("street", "");
@@ -230,7 +230,7 @@ export default function CheckoutPage() {
         setAddressField("phone", "");
         setPostcodeLookup({ postcode: "", city: "", state: "" });
       } catch {
-        toast.error("Erro ao salvar", "Nao foi possivel salvar o endereco.");
+        toast.error("Erro ao salvar", { description: "Nao foi possivel salvar o endereco." });
       }
     },
     [createAddress, setAddressField, setPostcodeLookup],
@@ -240,10 +240,10 @@ export default function CheckoutPage() {
     async (id: number, data: Partial<CreateAddressPayload>) => {
       try {
         await updateAddress.mutateAsync({ id, data });
-        toast.success("Endereco atualizado", "Endereco atualizado com sucesso.");
+        toast.success("Endereco atualizado", { description: "Endereco atualizado com sucesso." });
         setSelectedAddressId(id);
       } catch {
-        toast.error("Erro ao atualizar", "Nao foi possivel atualizar o endereco.");
+        toast.error("Erro ao atualizar", { description: "Nao foi possivel atualizar o endereco." });
       }
     },
     [updateAddress],
@@ -253,9 +253,9 @@ export default function CheckoutPage() {
     async (id: number) => {
       try {
         await deleteAddress.mutateAsync(id);
-        toast.success("Endereco removido", "Endereco removido com sucesso.");
+        toast.success("Endereco removido", { description: "Endereco removido com sucesso." });
       } catch {
-        toast.error("Erro ao remover", "Nao foi possivel remover o endereco.");
+        toast.error("Erro ao remover", { description: "Nao foi possivel remover o endereco." });
       }
     },
     [deleteAddress],

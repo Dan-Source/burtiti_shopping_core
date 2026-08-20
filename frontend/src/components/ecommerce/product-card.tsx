@@ -2,8 +2,8 @@
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Modal } from "@/components/ui/modal";
-import { Skeleton } from "@/components/feedback/skeleton";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 import type { Product } from "@/types/api";
 import { Eye, Heart, ShoppingCart, Star } from "lucide-react";
@@ -212,22 +212,23 @@ export function ProductCard({
           </div>
         </div>
 
-        <Modal
-          open={openQuickView}
-          onClose={() => setOpenQuickView(false)}
-          title={displayTitle}
-          description="Visualizacao rapida"
-        >
-          <p className="text-sm text-zinc-600">{description}</p>
-          <div className="mt-4">
-            <Link
-              href={`/products/${product.id}`}
-              className="text-sm font-medium text-blue-600 hover:underline"
-            >
-              Ir para pagina do produto
-            </Link>
-          </div>
-        </Modal>
+        <Dialog open={openQuickView} onOpenChange={(open) => !open && setOpenQuickView(false)}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{displayTitle}</DialogTitle>
+              <DialogDescription>Visualizacao rapida</DialogDescription>
+            </DialogHeader>
+            <p className="text-sm text-zinc-600">{description}</p>
+            <div className="mt-4">
+              <Link
+                href={`/products/${product.id}`}
+                className="text-sm font-medium text-blue-600 hover:underline"
+              >
+                Ir para pagina do produto
+              </Link>
+            </div>
+          </DialogContent>
+        </Dialog>
       </Card>
     );
   }
@@ -314,23 +315,24 @@ export function ProductCard({
             : "Adicionar ao carrinho"}
       </Button>
 
-      <Modal
-        open={openQuickView}
-        onClose={() => setOpenQuickView(false)}
-        title={displayTitle}
-        description="Visualizacao rapida"
-      >
-        <div className="space-y-3">
-          <p className="text-sm text-zinc-600">{description}</p>
-          <p className="text-base font-semibold text-zinc-900">{displayPrice}</p>
-          <Link
-            href={`/products/${product.id}`}
-            className="text-sm font-medium text-blue-600 hover:underline"
-          >
-            Ver detalhes completos
-          </Link>
-        </div>
-      </Modal>
+      <Dialog open={openQuickView} onOpenChange={(open) => !open && setOpenQuickView(false)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{displayTitle}</DialogTitle>
+            <DialogDescription>Visualizacao rapida</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <p className="text-sm text-zinc-600">{description}</p>
+            <p className="text-base font-semibold text-zinc-900">{displayPrice}</p>
+            <Link
+              href={`/products/${product.id}`}
+              className="text-sm font-medium text-blue-600 hover:underline"
+            >
+              Ver detalhes completos
+            </Link>
+          </div>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }

@@ -2,7 +2,7 @@
 
 import { FriendlyError } from "@/components/feedback/friendly-error";
 import { EmptyState } from "@/components/feedback/empty-state";
-import { Skeleton } from "@/components/feedback/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { HomeProductCard } from "@/components/ecommerce/home-product-card";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/types/api";

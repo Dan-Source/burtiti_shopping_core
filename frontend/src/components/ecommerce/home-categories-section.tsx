@@ -1,6 +1,6 @@
 import { FriendlyError } from "@/components/feedback/friendly-error";
 import { EmptyState } from "@/components/feedback/empty-state";
-import { Skeleton } from "@/components/feedback/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
 import type { CategoryTree } from "@/types/api";
 import {

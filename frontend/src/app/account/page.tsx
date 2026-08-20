@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Card, Input, Modal, OrderHistory, Section, Spinner, toast } from "@/components";
+import { Button, Card, Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Input, OrderHistory, Section, Spinner, toast } from "@/components";
 import {
   useCreateAddress,
   useDeleteAddress,
@@ -186,14 +186,14 @@ export default function AccountPage() {
     try {
       if (editingAddress) {
         await updateAddress.mutateAsync({ id: editingAddress.id, data: form });
-        toast.success("Endereco atualizado", "Endereco atualizado com sucesso.");
+        toast.success("Endereco atualizado", { description: "Endereco atualizado com sucesso." });
       } else {
         await createAddress.mutateAsync(form);
-        toast.success("Endereco criado", "Novo endereco salvo com sucesso.");
+        toast.success("Endereco criado", { description: "Novo endereco salvo com sucesso." });
       }
       setModalOpen(false);
     } catch {
-      toast.error("Erro", "Nao foi possivel salvar o endereco.");
+      toast.error("Erro", { description: "Nao foi possivel salvar o endereco." });
     }
   }, [editingAddress, form, createAddress, updateAddress]);
 
@@ -201,10 +201,10 @@ export default function AccountPage() {
     async (id: number) => {
       try {
         await deleteAddress.mutateAsync(id);
-        toast.success("Endereco removido", "Endereco removido com sucesso.");
+        toast.success("Endereco removido", { description: "Endereco removido com sucesso." });
         setDeleteConfirmId(null);
       } catch {
-        toast.error("Erro", "Nao foi possivel remover o endereco.");
+        toast.error("Erro", { description: "Nao foi possivel remover o endereco." });
       }
     },
     [deleteAddress],
@@ -293,7 +293,7 @@ export default function AccountPage() {
                 {deleteConfirmId === addr.id ? (
                   <div className="flex items-center gap-1">
                     <Button
-                      variant="danger"
+                      variant="destructive"
                       size="sm"
                       onClick={() => handleDelete(addr.id)}
                       disabled={isPending}
@@ -334,28 +334,29 @@ export default function AccountPage() {
         </div>
       </Card>
 
-      <Modal
-        open={modalOpen}
-        title={editingAddress ? "Editar endereco" : "Novo endereco"}
-        description="Preencha os dados do endereco."
-        onClose={() => setModalOpen(false)}
-      >
-        <div className="space-y-4">
-          <AddressForm
-            data={form}
-            onChange={(patch) => setForm((prev) => ({ ...prev, ...patch }))}
-            disabled={isPending}
-          />
-          <div className="flex justify-end gap-3">
-            <Button variant="secondary" onClick={() => setModalOpen(false)} disabled={isPending}>
-              Cancelar
-            </Button>
-            <Button onClick={handleSave} disabled={isPending}>
-              {isPending ? "Salvando..." : "Salvar"}
-            </Button>
+      <Dialog open={modalOpen} onOpenChange={(open) => !open && setModalOpen(false)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{editingAddress ? "Editar endereco" : "Novo endereco"}</DialogTitle>
+            <DialogDescription>Preencha os dados do endereco.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <AddressForm
+              data={form}
+              onChange={(patch) => setForm((prev) => ({ ...prev, ...patch }))}
+              disabled={isPending}
+            />
+            <div className="flex justify-end gap-3">
+              <Button variant="secondary" onClick={() => setModalOpen(false)} disabled={isPending}>
+                Cancelar
+              </Button>
+              <Button onClick={handleSave} disabled={isPending}>
+                {isPending ? "Salvando..." : "Salvar"}
+              </Button>
+            </div>
           </div>
-        </div>
-      </Modal>
+        </DialogContent>
+      </Dialog>
     </Section>
   );
 }

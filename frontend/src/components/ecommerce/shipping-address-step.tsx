@@ -186,7 +186,7 @@ export function ShippingAddressStep({
         if (data.erro) {
           onPostcodeLookupChange({ postcode: "", city: "", state: "" });
           setAutoFilledFields({ street: false, bairro: false, city: false, state: false });
-          toast.error("CEP invalido", "Nao foi possivel localizar o endereco para esse CEP.");
+          toast.error("CEP invalido", { description: "Nao foi possivel localizar o endereco para esse CEP." });
           return;
         }
 
@@ -216,7 +216,7 @@ export function ShippingAddressStep({
           hasShownMissingDetailsToast.current = true;
           toast.success(
             "CEP localizado",
-            "Cidade e UF foram identificadas. Complete logradouro e bairro manualmente.",
+            { description: "Cidade e UF foram identificadas. Complete logradouro e bairro manualmente." },
           );
         }
       } catch (error) {
@@ -229,7 +229,7 @@ export function ShippingAddressStep({
         console.error(error);
         toast.error(
           "Falha ao buscar CEP",
-          "Nao foi possivel preencher o endereco automaticamente.",
+          { description: "Nao foi possivel preencher o endereco automaticamente." },
         );
       } finally {
         if (!controller.signal.aborted) {

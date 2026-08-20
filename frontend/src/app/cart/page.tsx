@@ -35,7 +35,7 @@ export default function CartPage() {
     } catch {
       toast.error(
         "Nao foi possivel atualizar a quantidade",
-        "Tente novamente em alguns instantes.",
+        { description: "Tente novamente em alguns instantes." },
       );
     } finally {
       setPendingLineId((current) => (current === lineId ? null : current));
@@ -49,7 +49,7 @@ export default function CartPage() {
       await removeFromCart.mutateAsync(lineId);
       toast.success("Item removido do carrinho");
     } catch {
-      toast.error("Nao foi possivel remover o item", "Tente novamente em alguns instantes.");
+      toast.error("Nao foi possivel remover o item", { description: "Tente novamente em alguns instantes." });
     } finally {
       setRemovingLineId((current) => (current === lineId ? null : current));
     }
@@ -69,7 +69,7 @@ export default function CartPage() {
       await clearCart.mutateAsync(cartLines.map((line) => line.id));
       toast.success("Carrinho limpo com sucesso");
     } catch {
-      toast.error("Nao foi possivel limpar o carrinho", "Tente novamente em alguns instantes.");
+      toast.error("Nao foi possivel limpar o carrinho", { description: "Tente novamente em alguns instantes." });
     }
   }
 
@@ -81,7 +81,7 @@ export default function CartPage() {
       toast.success("Cupom aplicado");
       setVoucher("");
     } catch {
-      toast.error("Cupom invalido", "Confira o codigo e tente novamente.");
+      toast.error("Cupom invalido", { description: "Confira o codigo e tente novamente." });
     }
   }
 

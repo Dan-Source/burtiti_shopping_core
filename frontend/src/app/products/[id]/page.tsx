@@ -50,9 +50,9 @@ export default function ProductDetailPage() {
     }
     try {
       await addToCart.mutateAsync({ productId: product.data.id, quantity: 1 });
-      toast.success("Produto adicionado", "O item foi enviado para o carrinho.");
+      toast.success("Produto adicionado", { description: "O item foi enviado para o carrinho." });
     } catch {
-      toast.error("Falha ao adicionar", "Tente novamente em alguns instantes.");
+      toast.error("Falha ao adicionar", { description: "Tente novamente em alguns instantes." });
     }
   }
 

@@ -23,7 +23,7 @@ export default function OrderDetailPage() {
 
     const status = normalizePixStatus(order.data);
     if (status === "paid" && lastPaymentStatus.current === "pending") {
-      toast.success("Pagamento confirmado", "O pagamento PIX foi aprovado.");
+      toast.success("Pagamento confirmado", { description: "O pagamento PIX foi aprovado." });
     }
 
     lastPaymentStatus.current = status;

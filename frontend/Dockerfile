@@ -1,5 +1,7 @@
 FROM node:22-alpine
 
+RUN corepack enable && corepack prepare pnpm@9.15.4 --activate
+
 RUN apk add --no-cache \
     libc6-compat \
     vips-dev \
@@ -10,10 +12,10 @@ RUN apk add --no-cache \
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install
+COPY package.json pnpm-lock.yaml .npmrc ./
+RUN pnpm install
 
 COPY . ./
 
 EXPOSE 3000
-CMD ["npm", "run", "dev"]
+CMD ["pnpm", "run", "dev"]

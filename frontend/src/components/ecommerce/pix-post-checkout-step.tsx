@@ -24,15 +24,15 @@ export function PixPostCheckoutStep({
 }: PixPostCheckoutStepProps) {
   async function handleCopyPixKey() {
     if (!copyPasteKey) {
-      toast.error("Chave PIX indisponivel", "A chave copia e cola nao foi retornada.");
+      toast.error("Chave PIX indisponivel", { description: "A chave copia e cola nao foi retornada." });
       return;
     }
 
     try {
       await navigator.clipboard.writeText(copyPasteKey);
-      toast.success("Chave copiada", "A chave PIX foi copiada para a area de transferencia.");
+      toast.success("Chave copiada", { description: "A chave PIX foi copiada para a area de transferencia." });
     } catch {
-      toast.error("Falha ao copiar", "Nao foi possivel copiar a chave PIX.");
+      toast.error("Falha ao copiar", { description: "Nao foi possivel copiar a chave PIX." });
     }
   }
 

@@ -8,7 +8,7 @@ export default function ForgotPasswordPage() {
     event.preventDefault();
     toast.success(
       "Solicitacao recebida",
-      "Se o email existir, enviaremos instrucoes de recuperacao.",
+      { description: "Se o email existir, enviaremos instrucoes de recuperacao." },
     );
   }
 

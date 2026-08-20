@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Breadcrumbs, Container, Footer, Header, ToastViewport } from "@/components";
+import { Breadcrumbs, Container, Footer, Header, SonnerToast } from "@/components";
 import { Providers } from "@/lib/providers";
 import "./globals.css";
 
@@ -34,7 +34,7 @@ export default function RootLayout({
             {children}
           </Container>
           <Footer />
-          <ToastViewport />
+          <SonnerToast />
         </Providers>
       </body>
     </html>

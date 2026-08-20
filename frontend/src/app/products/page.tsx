@@ -312,9 +312,9 @@ function ProductsPageContent() {
     setAddingProductId(product.id);
     try {
       await addToCart.mutateAsync({ productId: product.id, quantity: 1 });
-      toast.success("Produto adicionado ao carrinho!", "O item foi enviado para o seu carrinho.");
+      toast.success("Produto adicionado ao carrinho!", { description: "O item foi enviado para o seu carrinho." });
     } catch {
-      toast.error("Erro ao adicionar ao carrinho", "Tente novamente em alguns instantes.");
+      toast.error("Erro ao adicionar ao carrinho", { description: "Tente novamente em alguns instantes." });
     } finally {
       setAddingProductId(null);
     }
