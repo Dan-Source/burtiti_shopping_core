@@ -445,6 +445,44 @@ class CheckoutView(BasketContractErrorMixin, ContractAPIView):
         return Response(response_payload, status=status.HTTP_201_CREATED)
 
 
+class OrderDetailView(BasketContractErrorMixin, ContractAPIView):
+    @extend_schema(
+        operation_id="getOrderDetail",
+        summary="Detalhes do pedido",
+        tags=["Pedidos"],
+        responses={
+            200: OpenApiResponse(description="Dados do pedido"),
+            404: OpenApiResponse(description="Pedido nao encontrado"),
+        },
+    )
+    def get(self, request, pk: int):
+        order = get_object_or_404(Order, pk=pk)
+        if not request.user.is_staff and order.user_id != getattr(request.user, "id", None):
+            return self.error("Pedido nao encontrado.", code=status.HTTP_404_NOT_FOUND)
+
+        transaction = getattr(order, "pix_transaction", None)
+        if transaction is not None and transaction.status != PixTransaction.STATUS_PAID:
+            payment_method_config = get_payment_method_by_code("pix")
+            if payment_method_config is not None:
+                try:
+                    handler_cls = import_string(payment_method_config["handler"])
+                    gateway = handler_cls()._get_gateway()
+                    gateway_result = gateway.get_status(transaction)
+                    transaction.status = gateway_result.get("status", PixTransaction.STATUS_PENDING)
+                    transaction.raw_response = {
+                        **(transaction.raw_response or {}),
+                        **(gateway_result.get("raw_response") or {}),
+                    }
+                    transaction.save(update_fields=["status", "raw_response", "updated_at"])
+                    if transaction.status == PixTransaction.STATUS_PAID:
+                        mark_pix_as_paid(order, transaction)
+                except Exception:
+                    pass  # pragma: no cover
+
+        payload = OrderSerializer(order, context={"request": request}).data
+        return Response(payload, status=status.HTTP_200_OK)
+
+
 class PixStatusView(BasketContractErrorMixin, ContractAPIView):
     @extend_schema(
         operation_id="getPixPaymentStatus",

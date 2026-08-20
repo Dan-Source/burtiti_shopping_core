@@ -7,6 +7,7 @@ from api.basket.views import (
     BasketView,
     CheckoutView,
     CheckoutPaymentMethodsView,
+    OrderDetailView,
     PixStatusView,
     ShippingMethodsView,
 )
@@ -21,6 +22,7 @@ urlpatterns = [
     path("checkout/", CheckoutView.as_view(), name="api-checkout"),
     path("checkout/payment-methods/", CheckoutPaymentMethodsView.as_view(), name="api-checkout-payment-methods"),
     path("checkout/pix/status/<int:order_id>/", PixStatusView.as_view(), name="api-checkout-pix-status"),
+    path("orders/<int:pk>/", OrderDetailView.as_view(), name="api-order-detail"),
     path("products/", ProductListAPIView.as_view(), name="api-product-list"),
     path("products/<int:id>/", ProductDetailAPIView.as_view(), name="api-product-detail"),
     path("categories/", CategoryTreeListAPIView.as_view(), name="api-category-list"),
