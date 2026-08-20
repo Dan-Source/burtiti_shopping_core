@@ -171,8 +171,6 @@ export type ShippingMethod = {
   price_incl_tax?: string;
 };
 
-export type CheckoutStep = "shipping-address" | "payment-method" | "review" | "pix";
-
 export type PixState = {
   orderId?: number;
   status: "pending" | "paid" | "expired";
@@ -187,7 +185,6 @@ export type PostcodeLookupState = {
 };
 
 export type CheckoutState = {
-  step: CheckoutStep;
   guest_email: string;
   shipping_address: ShippingAddressPayload;
   shipping_method_code: string;

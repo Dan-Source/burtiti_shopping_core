@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import type {
   CheckoutState,
-  CheckoutStep,
   PixState,
   PostcodeLookupState,
   ShippingAddressPayload,
@@ -16,7 +15,6 @@ type CheckoutStore = {
   ) => void;
   setPostcodeLookup: (value: PostcodeLookupState) => void;
   setPixState: (value: Partial<PixState>) => void;
-  setStep: (step: CheckoutStep) => void;
   reset: () => void;
 };
 
@@ -44,7 +42,6 @@ const initialPostcodeLookup: PostcodeLookupState = {
 };
 
 const initialState: CheckoutState = {
-  step: "shipping-address",
   guest_email: "",
   shipping_address: initialAddress,
   shipping_method_code: "",
@@ -57,43 +54,24 @@ export const useCheckoutStore = create<CheckoutStore>((set) => ({
   state: initialState,
   setField: (field, value) =>
     set((current) => ({
-      state: {
-        ...current.state,
-        [field]: value,
-      },
+      state: { ...current.state, [field]: value },
     })),
   setAddressField: (field, value) =>
     set((current) => ({
       state: {
         ...current.state,
-        shipping_address: {
-          ...current.state.shipping_address,
-          [field]: value,
-        },
+        shipping_address: { ...current.state.shipping_address, [field]: value },
       },
     })),
   setPostcodeLookup: (value) =>
     set((current) => ({
-      state: {
-        ...current.state,
-        postcode_lookup: value,
-      },
+      state: { ...current.state, postcode_lookup: value },
     })),
   setPixState: (value) =>
     set((current) => ({
       state: {
         ...current.state,
-        pix: {
-          ...current.state.pix,
-          ...value,
-        },
-      },
-    })),
-  setStep: (step) =>
-    set((current) => ({
-      state: {
-        ...current.state,
-        step,
+        pix: { ...current.state.pix, ...value },
       },
     })),
   reset: () => set({ state: initialState }),
