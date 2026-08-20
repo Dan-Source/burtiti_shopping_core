@@ -85,18 +85,16 @@ export default function CheckoutPage() {
   const handleSelectSavedAddress = useCallback(
     (addr: UserAddress) => {
       setSelectedAddressId(addr.id);
-      const fullName = [addr.first_name, addr.last_name].filter(Boolean).join(" ");
-      const numberParts = [addr.line2, addr.line3].filter(Boolean).join(" ");
-      setAddressField("full_name", fullName);
-      setAddressField("street", addr.line1 || "");
-      setAddressField("number", numberParts);
-      setAddressField("bairro", addr.line4 || "");
+      setAddressField("full_name", addr.full_name || "");
+      setAddressField("street", addr.street || "");
+      setAddressField("number", addr.number || "");
+      setAddressField("bairro", addr.bairro || "");
       setAddressField("city", addr.city || "");
       setAddressField("state", addr.state || "");
-      setAddressField("cep", addr.postcode || "");
-      setAddressField("phone", addr.phone_number || "");
+      setAddressField("cep", addr.cep || "");
+      setAddressField("phone", addr.phone || "");
       setPostcodeLookup({
-        postcode: (addr.postcode || "").replace(/\D/g, ""),
+        postcode: (addr.cep || "").replace(/\D/g, ""),
         city: addr.city || "",
         state: addr.state || "",
       });

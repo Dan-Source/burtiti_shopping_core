@@ -152,15 +152,28 @@ apiClient.addRequestInterceptor((context) => {
   };
 });
 
+async function isTokenInvalid(response: Response): Promise<boolean> {
+  try {
+    const data = await response.json();
+    return data?.code === "token_not_valid";
+  } catch {
+    return false;
+  }
+}
+
 apiClient.addResponseInterceptor(async (context) => {
-  if (context.response.status !== 401) {
+  const isTokenError =
+    context.response.status === 401 ||
+    (context.response.status === 403 && (await isTokenInvalid(context.response.clone())));
+
+  if (!isTokenError) {
     return context;
   }
 
   if (context.request.metadata?.skipAuth || context.request.metadata?.retried) {
     clearSessionTokens();
     throw new ApiError("Sessao expirada. Faca login novamente.", {
-      status: 401,
+      status: context.response.status,
       url: context.request.url,
       details: "Unauthorized",
     });

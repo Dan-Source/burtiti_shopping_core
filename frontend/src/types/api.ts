@@ -204,38 +204,30 @@ export type UpdateProfilePayload = Partial<Pick<UserProfile, "first_name" | "las
 
 export type UserAddress = {
   id: number;
-  title: string;
-  first_name: string;
-  last_name: string;
-  line1: string;
-  line2: string;
-  line3: string;
-  line4: string;
+  full_name: string;
+  street: string;
+  number: string;
+  bairro: string;
   city: string;
   state: string;
-  postcode: string;
-  phone_number: string;
-  notes: string;
-  search_text: string;
+  cep: string;
+  complement: string;
+  phone: string;
   is_default_for_shipping: boolean;
   is_default_for_billing: boolean;
-  country: string;
-  url: string;
 };
 
 export type CreateAddressPayload = {
-  first_name: string;
-  last_name: string;
-  line1: string;
-  line2?: string;
-  line3?: string;
-  line4: string;
+  full_name: string;
+  cep: string;
+  street: string;
+  number: string;
+  bairro: string;
   city: string;
   state: string;
-  postcode: string;
-  phone_number?: string;
-  title?: string;
-  notes?: string;
+  complement?: string;
+  phone?: string;
+  country?: string;
   is_default_for_shipping?: boolean;
   is_default_for_billing?: boolean;
 };

@@ -38,24 +38,16 @@ type AddressSectionProps = {
 };
 
 function addressToCreatePayload(addr: ShippingAddressPayload): CreateAddressPayload {
-  const nameParts = addr.full_name.split(" ");
-  const firstName = nameParts[0] || addr.full_name;
-  const lastName = nameParts.slice(1).join(" ") || "";
-  const numberParts = (addr.number || "").split(" ");
-  const line2 = numberParts[0] || "";
-  const line3 = numberParts.slice(1).join(" ") || "";
-
   return {
-    first_name: firstName,
-    last_name: lastName,
-    line1: addr.street,
-    line2,
-    line3,
-    line4: addr.bairro,
+    full_name: addr.full_name,
+    cep: addr.cep.replace(/\D/g, ""),
+    street: addr.street,
+    number: addr.number || "",
+    bairro: addr.bairro,
     city: addr.city,
     state: addr.state,
-    postcode: addr.cep.replace(/\D/g, ""),
-    phone_number: addr.phone ? addr.phone.replace(/\D/g, "") : undefined,
+    complement: "",
+    phone: addr.phone ? addr.phone.replace(/\D/g, "") : undefined,
   };
 }
 
@@ -111,18 +103,16 @@ export function AddressSection({
     (addr: UserAddress) => {
       setEditingAddressId(addr.id);
       setShowForm(true);
-      const fullName = [addr.first_name, addr.last_name].filter(Boolean).join(" ");
-      const numberParts = [addr.line2, addr.line3].filter(Boolean).join(" ");
-      onAddressChange("full_name", fullName);
-      onAddressChange("street", addr.line1 || "");
-      onAddressChange("number", numberParts);
-      onAddressChange("bairro", addr.line4 || "");
+      onAddressChange("full_name", addr.full_name || "");
+      onAddressChange("street", addr.street || "");
+      onAddressChange("number", addr.number || "");
+      onAddressChange("bairro", addr.bairro || "");
       onAddressChange("city", addr.city || "");
       onAddressChange("state", addr.state || "");
-      onAddressChange("cep", addr.postcode || "");
-      onAddressChange("phone", addr.phone_number || "");
+      onAddressChange("cep", addr.cep || "");
+      onAddressChange("phone", addr.phone || "");
       onPostcodeLookupChange({
-        postcode: (addr.postcode || "").replace(/\D/g, ""),
+        postcode: (addr.cep || "").replace(/\D/g, ""),
         city: addr.city || "",
         state: addr.state || "",
       });
@@ -173,7 +163,6 @@ export function AddressSection({
             </p>
           ) : (
             savedAddresses.map((addr) => {
-              const fullName = [addr.first_name, addr.last_name].filter(Boolean).join(" ");
               const isSelected = selectedAddressId === addr.id && !editingAddressId;
 
               return (
@@ -193,14 +182,14 @@ export function AddressSection({
                     />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium text-zinc-900">
-                        {fullName}{addr.title ? ` - ${addr.title}` : ""}
+                        {addr.full_name}
                       </p>
                       <p className="truncate text-sm text-zinc-600">
-                        {[addr.line1, addr.line2, addr.line4, addr.city, addr.state]
+                        {[addr.street, addr.number, addr.bairro, addr.city, addr.state]
                           .filter(Boolean).join(", ")}
                       </p>
-                      {addr.postcode ? (
-                        <p className="text-xs text-zinc-500">CEP: {addr.postcode}</p>
+                      {addr.cep ? (
+                        <p className="text-xs text-zinc-500">CEP: {addr.cep}</p>
                       ) : null}
                     </div>
                     <div className="flex shrink-0 items-center gap-1">

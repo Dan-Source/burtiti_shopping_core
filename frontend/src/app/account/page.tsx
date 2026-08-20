@@ -15,17 +15,15 @@ import { useRouter } from "next/navigation";
 import { useState, useCallback } from "react";
 
 const emptyForm: CreateAddressPayload = {
-  first_name: "",
-  last_name: "",
-  line1: "",
-  line2: "",
-  line3: "",
-  line4: "",
+  full_name: "",
+  cep: "",
+  street: "",
+  number: "",
+  bairro: "",
   city: "",
   state: "",
-  postcode: "",
-  phone_number: "",
-  title: "",
+  complement: "",
+  phone: "",
 };
 
 function AddressForm({
@@ -41,50 +39,38 @@ function AddressForm({
     <div className="grid gap-3 md:grid-cols-2">
       <Input
         required
-        placeholder="Nome"
-        value={data.first_name}
-        onChange={(e) => onChange({ first_name: e.target.value })}
-        disabled={disabled}
-      />
-      <Input
-        required
-        placeholder="Sobrenome"
-        value={data.last_name}
-        onChange={(e) => onChange({ last_name: e.target.value })}
-        disabled={disabled}
-      />
-      <Input
-        placeholder="Apelido (ex: Casa, Trabalho)"
-        value={data.title || ""}
-        onChange={(e) => onChange({ title: e.target.value })}
+        placeholder="Nome completo"
+        value={data.full_name}
+        onChange={(e) => onChange({ full_name: e.target.value })}
         disabled={disabled}
         className="md:col-span-2"
       />
       <Input
         required
         placeholder="Logradouro"
-        value={data.line1}
-        onChange={(e) => onChange({ line1: e.target.value })}
+        value={data.street}
+        onChange={(e) => onChange({ street: e.target.value })}
         disabled={disabled}
         className="md:col-span-2"
       />
       <Input
+        required
         placeholder="Numero"
-        value={data.line2 || ""}
-        onChange={(e) => onChange({ line2: e.target.value })}
+        value={data.number}
+        onChange={(e) => onChange({ number: e.target.value })}
         disabled={disabled}
       />
       <Input
         placeholder="Complemento"
-        value={data.line3 || ""}
-        onChange={(e) => onChange({ line3: e.target.value })}
+        value={data.complement || ""}
+        onChange={(e) => onChange({ complement: e.target.value })}
         disabled={disabled}
       />
       <Input
         required
         placeholder="Bairro"
-        value={data.line4}
-        onChange={(e) => onChange({ line4: e.target.value })}
+        value={data.bairro}
+        onChange={(e) => onChange({ bairro: e.target.value })}
         disabled={disabled}
       />
       <Input
@@ -107,16 +93,16 @@ function AddressForm({
         placeholder="CEP"
         inputMode="numeric"
         maxLength={9}
-        value={data.postcode}
-        onChange={(e) => onChange({ postcode: e.target.value.replace(/\D/g, "").slice(0, 8) })}
+        value={data.cep}
+        onChange={(e) => onChange({ cep: e.target.value.replace(/\D/g, "").slice(0, 8) })}
         disabled={disabled}
       />
       <Input
         placeholder="Telefone"
         inputMode="numeric"
         maxLength={11}
-        value={data.phone_number || ""}
-        onChange={(e) => onChange({ phone_number: e.target.value.replace(/\D/g, "").slice(0, 11) })}
+        value={data.phone || ""}
+        onChange={(e) => onChange({ phone: e.target.value.replace(/\D/g, "").slice(0, 11) })}
         disabled={disabled}
       />
     </div>
@@ -125,15 +111,12 @@ function AddressForm({
 
 function formatAddress(addr: UserAddress): string {
   const parts = [
-    addr.first_name,
-    addr.last_name,
-    addr.line1,
-    addr.line2,
-    addr.line3,
-    addr.line4,
+    addr.street,
+    addr.number,
+    addr.bairro,
     addr.city,
     addr.state,
-    addr.postcode,
+    addr.cep,
   ].filter(Boolean);
   return parts.join(", ");
 }
@@ -167,17 +150,15 @@ export default function AccountPage() {
   const openEditModal = useCallback((addr: UserAddress) => {
     setEditingAddress(addr);
     setForm({
-      first_name: addr.first_name,
-      last_name: addr.last_name,
-      line1: addr.line1,
-      line2: addr.line2 || "",
-      line3: addr.line3 || "",
-      line4: addr.line4,
+      full_name: addr.full_name,
+      cep: addr.cep,
+      street: addr.street,
+      number: addr.number,
+      bairro: addr.bairro,
       city: addr.city,
       state: addr.state,
-      postcode: addr.postcode,
-      phone_number: addr.phone_number || "",
-      title: addr.title || "",
+      complement: addr.complement || "",
+      phone: addr.phone || "",
     });
     setModalOpen(true);
   }, []);
@@ -267,8 +248,7 @@ export default function AccountPage() {
             >
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-zinc-900">
-                  {[addr.first_name, addr.last_name].filter(Boolean).join(" ")}
-                  {addr.title ? ` - ${addr.title}` : ""}
+                  {addr.full_name}
                 </p>
                 <p className="text-sm text-zinc-600">{formatAddress(addr)}</p>
                 {addr.is_default_for_shipping || addr.is_default_for_billing ? (
