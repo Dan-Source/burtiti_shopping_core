@@ -1,18 +1,15 @@
 # Buriti Shopping Core
 
-Django Oscar project with Bootstrap + SCSS styling.
+Django Oscar e-commerce backend + Next.js frontend.
 
-Important:
-- This project is not using Tailwind CSS anymore.
-- Frontend styling is based on Oscar CSS + SCSS overrides in static/src/bootstrap_theme.scss.
+- **Backend styling:** Bootstrap SCSS via `static/src/bootstrap_theme.scss` (Django Oscar templates)
+- **Frontend styling:** Tailwind CSS v4 + shadcn/ui (`frontend/` package)
 
 ## Requirements
 
 - Python 3.14+
 - uv
-
-Optional:
-- Node.js and npm (only if you still need npm tooling for anything else in your local workflow)
+- Node.js + pnpm (for frontend development in `frontend/`)
 
 ## Quick Start
 
@@ -110,10 +107,12 @@ Build compressed static bundle (production-like):
 uv run python manage.py compress --force
 ```
 
-## Frontend Styling Workflow (Bootstrap + SCSS)
+## Backend Styling Workflow (Bootstrap + SCSS)
 
-Main global style override file:
-- static/src/bootstrap_theme.scss
+For Django Oscar templates only. The Next.js frontend (`frontend/`) uses Tailwind CSS v4 + shadcn/ui separately.
+
+Main SCSS override file:
+- `static/src/bootstrap_theme.scss`
 
 Template compression is enabled through django-compressor and django-libsass.
 Global styles are loaded in templates/base.html with:
@@ -244,4 +243,5 @@ uv run python manage.py compress --force
 ```
 
 ## Notes
-- Prefer editing SCSS in static/src/bootstrap_theme.scss for global styling changes.
+- Backend SCSS changes: edit `static/src/bootstrap_theme.scss`
+- Frontend styling: see `frontend/` directory (Tailwind CSS v4 + shadcn/ui)
